@@ -1,0 +1,124 @@
+{
+  "run": "gemma12b-smoke",
+  "model": "/home/ethlab/ab-store-finetuning/models/gemma-3-12b-it",
+  "logs": {
+    "train_losses": [
+      2.658297061920166,
+      1.8142762184143066,
+      2.0399680137634277,
+      1.1213786602020264,
+      1.3984980583190918,
+      1.3966994285583496,
+      1.2693763971328735,
+      1.0194642543792725,
+      1.2458540201187134,
+      1.1989083290100098
+    ],
+    "eval_losses": [
+      1.589640498161316,
+      1.4379792213439941,
+      1.4379792213439941
+    ],
+    "ok": true
+  },
+  "adapter": {
+    "files": {
+      "chat_template.jinja": 0.0,
+      "training_args.bin": 0.01,
+      "adapter_model.safetensors": 261.97,
+      "tokenizer_config.json": 0.0,
+      "adapter_config.json": 0.0,
+      "tokenizer.json": 33.38,
+      "README.md": 0.01
+    },
+    "total_mb": 295.37,
+    "ok": true
+  },
+  "reload": {
+    "probes": [
+      {
+        "max_abs_diff": 0.0,
+        "top1_match": true
+      },
+      {
+        "max_abs_diff": 0.0,
+        "top1_match": true
+      }
+    ],
+    "ok": true
+  },
+  "eos": {
+    "base": {
+      "mean": 0.8752,
+      "min": 0.062,
+      "n": 22
+    },
+    "adapter": {
+      "mean": 0.9049,
+      "min": 0.7042,
+      "n": 22
+    },
+    "ok": true
+  },
+  "quality": {
+    "sampling": {
+      "do_sample": true,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 64
+    },
+    "generations": [
+      {
+        "language": "en",
+        "seed": 0,
+        "reply": "The cost is USD 13 per kilogram, based on the actual weight of the cargo. The team confirms the final amount before processing, with an estimated delivery time of 3–5 days.",
+        "new_tokens": 41,
+        "stopped": true,
+        "detected_language": "en"
+      },
+      {
+        "language": "en",
+        "seed": 1,
+        "reply": "Air shipment charges are USD 13 per kilogram, determined by the actual weight. After the team confirms the final weight, they will calculate the charge.",
+        "new_tokens": 32,
+        "stopped": true,
+        "detected_language": "en"
+      },
+      {
+        "language": "en",
+        "seed": 2,
+        "reply": "Clothes go by actual weight. With 4 kg of goods, the estimated cost is USD 13 * 4 = USD 52, but the team must confirm the final cost.",
+        "new_tokens": 40,
+        "stopped": true,
+        "detected_language": "en"
+      },
+      {
+        "language": "sw",
+        "seed": 0,
+        "reply": "Mteja ana siku saba tangu bidhaa zake zifikie kwenye kituo cha kuchukulia mizigo cha AB Store kuya chukua. Baada ya siku saba, gharama za ziada zinaweza kutozwa, na kiasi cha gharama hizo lazima kithibitishwe na timu ya AB Store.",
+        "new_tokens": 75,
+        "stopped": true,
+        "detected_language": "sw"
+      },
+      {
+        "language": "sw",
+        "seed": 1,
+        "reply": "Mteja ana siku saba tangu mzigo wake ufike kwenye kituo cha kuchukua mizigo cha AB Store ili kuchukua mzigo. Tumsaidie taarifa za bidhaa na thamani ya bidhaa.",
+        "new_tokens": 51,
+        "stopped": true,
+        "detected_language": "sw"
+      },
+      {
+        "language": "sw",
+        "seed": 2,
+        "reply": "Mteja ana siku saba baada ya mzigo wake kufika kwenye kituo cha kuchukulia mizigo cha AB Store ili kuuchukua.",
+        "new_tokens": 33,
+        "stopped": true,
+        "detected_language": "sw"
+      }
+    ],
+    "stop_rate": 1.0,
+    "language_match_rate": 1.0
+  },
+  "passed": true
+}

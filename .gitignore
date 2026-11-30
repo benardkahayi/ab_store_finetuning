@@ -1,0 +1,21 @@
+# Large or machine-specific (not suitable for GitHub)
+models/
+.venv/
+venv/
+checkpoints/
+# LoRA weights are 130-260 MB per file (GitHub limit: 100 MB); configs are kept.
+adapters/**/adapter_model.safetensors
+adapters/**/training_args.bin
+adapters/**/tokenizer.json
+adapters/**/probe_logits.pt
+# Runtime logs (guard events contain customer messages)
+logs/serving/
+logs/*.out
+# Python / tooling caches
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.pyc
+# Secrets (never commit)
+.env
+*.token

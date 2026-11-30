@@ -1,0 +1,179 @@
+{
+  "run_name": "gemma12b-v5-lr1e-4",
+  "adapter_family": "ab-store-gemma-3-12b-it",
+  "smoke": false,
+  "sampling": {
+    "do_sample": true,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+  },
+  "started_utc": "2026-11-30T11:43:08+00:00",
+  "model": {
+    "model_path": "/home/ethlab/ab-store-finetuning/models/gemma-3-12b-it",
+    "attn_implementation": "sdpa",
+    "gradient_checkpointing": true,
+    "upcast_to_fp32": "norms",
+    "text_only": true,
+    "quant": {
+      "load_in_4bit": true,
+      "quant_type": "nf4",
+      "double_quant": true,
+      "compute_dtype": "bfloat16"
+    },
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "bias": "none",
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    }
+  },
+  "train": {
+    "train_file": "/home/ethlab/ab-store-finetuning/dataset/processed/train_v3.jsonl",
+    "validation_file": "/home/ethlab/ab-store-finetuning/dataset/processed/validation_v3.jsonl",
+    "max_length": 2048,
+    "per_device_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0001,
+    "lr_scheduler": "cosine",
+    "warmup": 0.1,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "epochs": 3.0,
+    "max_steps": -1,
+    "eval_every_steps": 0,
+    "logging_steps": 1,
+    "save_total_limit": 4,
+    "seed": 42,
+    "train_subset": 0,
+    "validation_subset": 0,
+    "selective_logits": true
+  },
+  "prompt_version": "local-v1",
+  "data": {
+    "train": {
+      "examples": 98,
+      "tokens": 104967,
+      "trained_tokens": 6388,
+      "trained_share": 0.061,
+      "max_length": 1387
+    },
+    "validation": {
+      "examples": 20,
+      "tokens": 20293,
+      "trained_tokens": 1327,
+      "trained_share": 0.065,
+      "max_length": 1367
+    }
+  },
+  "dataset_manifest": {
+    "built_utc": "2026-11-30T11:42:17+00:00",
+    "raw": "dataset/raw/ab_store_conversations_v5.jsonl",
+    "seed": 42,
+    "validation_share": 0.15,
+    "knowledge_base_dir": "/home/ethlab/ab-store-ai/knowledge_base",
+    "knowledge_base_fingerprint": "776a89ed48c67879",
+    "warnings": 5,
+    "train": {
+      "examples": 98,
+      "pairs": 51,
+      "language": {
+        "en": 49,
+        "sw": 49
+      },
+      "category": {
+        "business": 6,
+        "clarification": 4,
+        "collection": 7,
+        "conversation": 6,
+        "escalation": 14,
+        "ordering": 5,
+        "pricing": 14,
+        "shipping": 26,
+        "sourcing": 6,
+        "unknown_information": 10
+      },
+      "multi_turn": 14
+    },
+    "validation": {
+      "examples": 20,
+      "pairs": 10,
+      "language": {
+        "en": 10,
+        "sw": 10
+      },
+      "category": {
+        "collection": 2,
+        "escalation": 6,
+        "ordering": 2,
+        "pricing": 2,
+        "shipping": 4,
+        "sourcing": 2,
+        "unknown_information": 2
+      },
+      "multi_turn": 2
+    },
+    "validation_ids": [
+      "a04-en",
+      "a04-sw",
+      "a05-en",
+      "a05-sw",
+      "b02-en",
+      "b02-sw",
+      "c05-en",
+      "c05-sw",
+      "d03-en",
+      "d03-sw",
+      "d04-en",
+      "d04-sw",
+      "d05-en",
+      "d05-sw",
+      "f02-en",
+      "f02-sw",
+      "f05-en",
+      "f05-sw",
+      "f06-en",
+      "f06-sw"
+    ]
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "transformers": "5.24.1",
+    "trl": "1.18.2",
+    "peft": "0.22.0",
+    "bitsandbytes": "0.50.2",
+    "datasets": "5.2.0",
+    "gpu": "NVIDIA GeForce RTX 3060"
+  },
+  "result": {
+    "train_seconds": 2232.0,
+    "global_steps": 39,
+    "train_loss": 1.043792927876497,
+    "best_eval_loss": 0.8201696276664734,
+    "best_checkpoint": "/home/ethlab/ab-store-finetuning/checkpoints/gemma12b-v5-lr1e-4/checkpoint-39",
+    "final_eval": {
+      "eval_loss": 0.8201696276664734,
+      "eval_runtime": 29.0949,
+      "eval_samples_per_second": 0.687,
+      "eval_steps_per_second": 0.687,
+      "epoch": 3.0
+    },
+    "peak_gpu_gib": 8.59,
+    "params": {
+      "trainable": 65470464,
+      "total": 11831504640,
+      "trainable_percent": 0.553
+    },
+    "finished_utc": "2026-11-30T12:23:54+00:00"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "dtype": "bfloat16",
+  "batch_size": 1,
+  "settings": {
+    "model_path": "/home/ethlab/ab-store-finetuning/models/gemma-3-12b-it",
+    "attn_implementation": "sdpa",
+    "gradient_checkpointing": true,
+    "upcast_to_fp32": "norms",
+    "text_only": true,
+    "quant": {
+      "load_in_4bit": true,
+      "quant_type": "nf4",
+      "double_quant": true,
+      "compute_dtype": "bfloat16"
+    },
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "bias": "none",
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    }
+  },
+  "load_seconds": 39.8,
+  "after_load_gib": 7.05,
+  "after_prepare_gib": 7.29,
+  "params": {
+    "trainable": 65470464,
+    "total": 11831504640,
+    "trainable_percent": 0.553
+  },
+  "lora_param_dtypes": [
+    "torch.float32"
+  ],
+  "all_trainable_are_lora": true,
+  "sequence_lengths": [
+    1376
+  ],
+  "steps": [
+    {
+      "loss": 2.7623,
+      "loss_finite": true,
+      "grad_norm": 12.93,
+      "grads_finite": true,
+      "tensors_with_grad": 672,
+      "nonzero_grad_tensors": 336,
+      "seconds": 7.21
+    },
+    {
+      "loss": 1.2813,
+      "loss_finite": true,
+      "grad_norm": 4.3892,
+      "grads_finite": true,
+      "tensors_with_grad": 672,
+      "nonzero_grad_tensors": 672,
+      "seconds": 6.72
+    }
+  ],
+  "peak_allocated_gib": 9.12,
+  "peak_reserved_gib": 9.52,
+  "gpu_total_gib": 11.63,
+  "free_before_load_gib": 11.11,
+  "selective_logits": true
+}

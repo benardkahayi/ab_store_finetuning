@@ -1,0 +1,38 @@
+[
+ {
+  "severity": "WARNING",
+  "example": "b03-sw",
+  "check": "policy_term",
+  "message": "turn 1 mentions 'discount', which the KB does not cover: confirm it is a refusal, not a claim"
+ },
+ {
+  "severity": "WARNING",
+  "example": "b04-en",
+  "check": "policy_term",
+  "message": "turn 1 mentions 'insurance', which the KB does not cover: confirm it is a refusal, not a claim"
+ },
+ {
+  "severity": "WARNING",
+  "example": "b04-sw",
+  "check": "policy_term",
+  "message": "turn 1 mentions 'insurance', which the KB does not cover: confirm it is a refusal, not a claim"
+ },
+ {
+  "severity": "WARNING",
+  "example": "f03-en",
+  "check": "memorized_fact",
+  "message": "turn 1: 1 is a KB fact stated without context (model would memorize it)"
+ },
+ {
+  "severity": "WARNING",
+  "example": "a13-sw",
+  "check": "benchmark_leak",
+  "message": "0.68 similar to benchmark question 'Nina siku ngapi za kuchukua mzigo wangu?' (user: 'Kaka yangu anaweza kunichukulia mzigo wangu?')"
+ },
+ {
+  "severity": "WARNING",
+  "example": "l02",
+  "check": "benchmark_leak",
+  "message": "0.70 similar to benchmark question 'Je, AB Store inanisaidia kununua bidhaa kutoka China?' (user: 'Habari, nataka kuagiza bidhaa kutoka China.')"
+ }
+]

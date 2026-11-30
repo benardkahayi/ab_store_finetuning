@@ -1,0 +1,124 @@
+{
+  "run": "smoke",
+  "model": "/home/ethlab/ab-store-finetuning/models/Qwen3-4B-Instruct-2507",
+  "logs": {
+    "train_losses": [
+      3.406338691711426,
+      2.3587374687194824,
+      2.003220319747925,
+      1.663161277770996,
+      1.8953534364700317,
+      2.2421984672546387,
+      1.9206032752990723,
+      1.2843854427337646,
+      1.3617188930511475,
+      1.67875337600708
+    ],
+    "eval_losses": [
+      1.9448351860046387,
+      1.874287486076355,
+      1.874287486076355
+    ],
+    "ok": true
+  },
+  "adapter": {
+    "files": {
+      "chat_template.jinja": 0.0,
+      "training_args.bin": 0.01,
+      "adapter_model.safetensors": 132.19,
+      "tokenizer_config.json": 0.0,
+      "adapter_config.json": 0.0,
+      "tokenizer.json": 11.42,
+      "README.md": 0.01
+    },
+    "total_mb": 143.63,
+    "ok": true
+  },
+  "reload": {
+    "probes": [
+      {
+        "max_abs_diff": 0.0,
+        "top1_match": true
+      },
+      {
+        "max_abs_diff": 0.0,
+        "top1_match": true
+      }
+    ],
+    "ok": true
+  },
+  "eos": {
+    "base": {
+      "mean": 0.0943,
+      "min": 0.0,
+      "n": 22
+    },
+    "adapter": {
+      "mean": 0.3774,
+      "min": 0.0458,
+      "n": 22
+    },
+    "ok": true
+  },
+  "quality": {
+    "sampling": {
+      "do_sample": true,
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20
+    },
+    "generations": [
+      {
+        "language": "en",
+        "seed": 0,
+        "reply": "Mwanzo wa ujumbe wa kufika: 13 USD kwa kilo kwa uzito halisi wa mzigo. Muda wa makadirio ya kufika ni siku 3–5. Muda wa makadirio ya kufika ni siku 3–5. Muda wa makadirio ya kufika ni siku 3–5. Muda wa makadirio ya kufika ni siku 3–5. Muda wa makadirio ya kufika ni siku 3–5. Muda wa makadirio ya kufika ni siku 3–5. Muda wa makadirio ya kufika ni siku 3–5. Muda wa makadirio ya kufika ni siku 3–5. Muda wa makadirio ya kufika ni siku 3–5. Muda wa makadirio",
+        "new_tokens": 200,
+        "stopped": false,
+        "detected_language": "sw"
+      },
+      {
+        "language": "en",
+        "seed": 1,
+        "reply": "Kwa hapa, inaongoza kwa uzito halisi wa mzigo. 4 kg inaongoza kwa USD 13 kwa kilo, kwa kwa uzito halisi wa mzigo. 4 kg inaongoza kwa USD 52.",
+        "new_tokens": 64,
+        "stopped": true,
+        "detected_language": "sw"
+      },
+      {
+        "language": "en",
+        "seed": 2,
+        "reply": "The charge is based on the actual weight of the package. The rate is USD 13 per kilogram. The total cost is 4 x USD 13 = USD 52. The cost is confirmed by the AB Store team. The estimated delivery time is 3–5 days. The cost is confirmed by the AB Store team. The estimated delivery time is 3–5 days. The cost is confirmed by the AB Store team. The estimated delivery time is 3–5 days. The cost is confirmed by the AB Store team. The estimated delivery time is 3–5 days. The cost is confirmed by the AB Store team. The estimated delivery time is 3–5 days. The cost is confirmed by the AB Store team. The estimated delivery time is 3–5 days. The cost is confirmed by the AB Store team. The estimated delivery time is 3–5 days. The cost is confirmed by the AB Store team. The estimated delivery",
+        "new_tokens": 200,
+        "stopped": false,
+        "detected_language": "en"
+      },
+      {
+        "language": "sw",
+        "seed": 0,
+        "reply": "Mzigo wako ana muda saba tangu kuchukua kwenye kituo cha kuchukulia mizigo cha AB Store ili kuuchukua. Baada ya siku saba, gharama za ziada zinaweza kutozwa. Kiasi cha gharama hizo lazima kithibitishwe na AB Store.",
+        "new_tokens": 81,
+        "stopped": true,
+        "detected_language": "sw"
+      },
+      {
+        "language": "sw",
+        "seed": 1,
+        "reply": "Mzigo wako unakupata kwa muda saba tangu kuchukua. Baada ya siku saba, gharama za ziada zinaweza kutozwa. Kiasi cha gharama hizo lazima kithibitishwe na AB Store.",
+        "new_tokens": 65,
+        "stopped": true,
+        "detected_language": "sw"
+      },
+      {
+        "language": "sw",
+        "seed": 2,
+        "reply": "Mzigo wake wake ana siku saba tangu kuchukua kwenye kituo cha kuchukulia mizigo cha AB Store. Baada ya siku saba, gharama za ziada zinaweza kutozwa. Kiasi cha gharama hizo lazima kithibitishwe na AB Store.",
+        "new_tokens": 76,
+        "stopped": true,
+        "detected_language": "sw"
+      }
+    ],
+    "stop_rate": 0.67,
+    "language_match_rate": 0.67
+  },
+  "passed": true
+}
