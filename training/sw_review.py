@@ -12,6 +12,10 @@
        .venv/bin/python -m training.sw_review import
    -> dataset/source/sw_corrections.json  (originals stay untouched)
 
+   Or, after reviewing in the browser page (Kiswahili Reply Review), save its
+   "corrections" collection as JSON files and import those:
+       .venv/bin/python -m training.sw_review import-page <folder with corrections/*.json>
+
 4. Build v6 = v5 + corrections, validate and split:
        .venv/bin/python dataset/source/conversations_v6.py
        .venv/bin/python -m training.build_dataset --raw dataset/raw/ab_store_conversations_v6.jsonl --out-version v4
@@ -100,10 +104,46 @@ def import_corrections() -> int:
     return 0
 
 
+def import_page(folder: str) -> int:
+    """Corrections saved by the browser review page: one JSON per document,
+    {"id": "<key with | as __>", "data": {"key", "status", "text", "notes", "original"}}."""
+    from pathlib import Path
+
+    valid = {r["key"]: r for r in rows_for_review(load_jsonl(SOURCE))}
+    corrections = json.loads(CORRECTIONS.read_text()) if CORRECTIONS.exists() else {}
+    added = approved = 0
+    for path in sorted(Path(folder).rglob("*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        data = doc.get("data", doc)
+        key = data.get("key")
+        if key not in valid:
+            print(f"WARNING: {path.name}: unknown key {key!r}")
+            continue
+        if data.get("original") != valid[key]["current_text_sw"]:
+            print(f"WARNING: {key}: the training text changed since the page was loaded; skipped")
+            continue
+        if data.get("status") == "approved":
+            corrections.pop(key, None)
+            approved += 1
+            continue
+        text = " ".join((data.get("text") or "").split())
+        if data.get("status") == "corrected" and text and text != valid[key]["current_text_sw"]:
+            corrections[key] = {"text": text, "original": valid[key]["current_text_sw"], "notes": (data.get("notes") or "").strip()}
+            added += 1
+    CORRECTIONS.write_text(json.dumps(corrections, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Imported {added} corrections ({approved} replies kept as is) into {CORRECTIONS}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["export", "import"])
+    parser.add_argument("command", choices=["export", "import", "import-page"])
+    parser.add_argument("folder", nargs="?", help="import-page: folder of corrections JSON files")
     args = parser.parse_args(argv)
+    if args.command == "import-page":
+        if not args.folder:
+            parser.error("import-page needs the folder with the page's corrections JSON files")
+        return import_page(args.folder)
     if args.command == "export":
         export()
         return 0
