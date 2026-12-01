@@ -37,6 +37,7 @@ def main() -> None:
     parser.add_argument("--benchmark", default=str(APP / "evaluation" / "datasets" / "customer_questions.json"))
     parser.add_argument("--heldout", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--top-k", type=int, default=TOP_K)
     args = parser.parse_args()
 
     items = [{"id": q["id"], "query": q["question"]} for q in json.loads(Path(args.benchmark).read_text())]
@@ -47,7 +48,7 @@ def main() -> None:
             items.append({"id": record["id"], "query": last_user})
 
     chunks = split_documents(load_markdown_documents(APP / "knowledge_base"))
-    retriever = create_hybrid_retriever(create_vector_store(), chunks, top_k=TOP_K)
+    retriever = create_hybrid_retriever(create_vector_store(), chunks, top_k=args.top_k)
     results = {}
     for item in items:
         documents = retriever.invoke(item["query"])
@@ -60,7 +61,7 @@ def main() -> None:
 
     Path(args.out).write_text(json.dumps({
         "retrieved_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "retriever": "app hybrid (vector 0.3 + BM25 0.7, RRF)", "top_k": TOP_K, "results": results,
+        "retriever": "app hybrid (vector 0.3 + BM25 0.7, RRF)", "top_k": args.top_k, "results": results,
     }, indent=1, ensure_ascii=False) + "\n")
     print(f"Saved {len(results)} retrievals to {args.out}")
 

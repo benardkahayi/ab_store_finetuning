@@ -221,6 +221,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run-name", required=True)
     parser.add_argument("--cache", default=str(EVAL_DATA_DIR / "retrieval_cache.json"))
     parser.add_argument("--rescore", action="store_true", help="re-score saved replies (no generation)")
+    parser.add_argument("--configs", default="A,B,C,D", help="subset of configurations to run, e.g. D")
+    parser.add_argument("--tag", default="", help="suffix for the report name, e.g. top5")
     args = parser.parse_args(argv)
 
     from transformers import AutoTokenizer
@@ -238,7 +240,8 @@ def main(argv: list[str] | None = None) -> int:
     cache = json.loads(Path(args.cache).read_text())
     items = build_items(kb, cache)
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    jsonl_path = REPORTS_DIR / f"eval_{args.run_name}.jsonl"
+    report_name = f"eval_{args.run_name}{'_' + args.tag if args.tag else ''}"
+    jsonl_path = REPORTS_DIR / f"{report_name}.jsonl"
     if args.rescore:
         by_id = {i["id"]: i for i in items}
         all_rows: dict[str, list[dict]] = {}
@@ -254,7 +257,7 @@ def main(argv: list[str] | None = None) -> int:
                     out.write(json.dumps(r, ensure_ascii=False) + "\n")
         for name, rows in all_rows.items():
             print(name, json.dumps(summary(rows)))
-        report_path = REPORTS_DIR / f"eval_{args.run_name}.md"
+        report_path = REPORTS_DIR / f"{report_name}.md"
         write_report(report_path, args.run_name, run_config, all_rows, cache, 0)
         print(f"Re-scored. Report: {report_path}")
         return 0
@@ -265,7 +268,8 @@ def main(argv: list[str] | None = None) -> int:
     model = match_training_precision(load_base_model(settings), settings)
     model.eval()
     with open(jsonl_path, "w", encoding="utf-8") as out:
-        for name, finetuned, rag in CONFIGS:
+        wanted = {c.strip() for c in args.configs.split(",")}
+        for name, finetuned, rag in [c for c in CONFIGS if c[0][0] in wanted]:
             if finetuned and not hasattr(model, "peft_config"):
                 from peft import PeftModel
 
@@ -274,7 +278,7 @@ def main(argv: list[str] | None = None) -> int:
             all_rows[name] = run_configuration(model, tokenizer, kb, items, name, rag, settings, sampling, out)
             print(name, json.dumps(summary(all_rows[name])), flush=True)
 
-    report_path = REPORTS_DIR / f"eval_{args.run_name}.md"
+    report_path = REPORTS_DIR / f"{report_name}.md"
     write_report(report_path, args.run_name, run_config, all_rows, cache, time.time() - started)
     print(f"Report: {report_path}\nRows: {jsonl_path}")
     return 0
