@@ -67,7 +67,27 @@ Real misses:
 
 This confirms the v6 conclusion: business facts belong in the knowledge base, and the adapter mainly needs the behaviours (grounding, confirming, escalating, language). The v7 data is still the correct, current training set for any future run, for example if the benchmark's Kiswahili fact strings are fixed or the base model changes.
 
-## Follow-up suggestions (ab-store-ai, not done)
+## Rescored with fact alternatives (2026-12-03)
 
-- Benchmark: accept Kiswahili word order for SW026 ("Lipa Namba ya M-Pesa"), and give SW002 Kiswahili expected facts.
-- Benchmark: EN026 "after the goods arrive" could also accept "after your goods arrive".
+The benchmark in ab-store-ai (branch `benchmark-fact-alternatives`) now lets an expected fact list alternatives as `"a|b"`. 12 items whose correct replies failed on wording got alternatives:
+
+- EN005, EN006, EN026
+- SW001, SW002, SW003, SW007, SW010, SW021, SW022, SW026, SW028
+
+The original wording is always the first alternative, and every alternative appears in the knowledge base. All three scorers accept the `"a|b"` form: training/evaluate.py, evaluation/run_evaluation.py and evaluation/retrieval_eval.py. The saved replies were rescored without generating anything new.
+
+| Config | Pass before | Pass after |
+|---|---|---|
+| base + RAG | 0.855 | 0.908 |
+| v5 + RAG | 0.842 | 0.895 |
+| v7 + RAG | 0.842 | 0.895 |
+
+The rescore turned no pass into a failure. The flips from fail to pass were EN005, EN026, SW002 and SW026 (plus SW022 for the base model). The decision is unchanged: keep v5.
+
+The remaining failures are real misses:
+
+- EN023: language flip (v7)
+- EN021, SW006: incomplete answers
+- SW008: answered a different topic (base model)
+- h03-sw: calculated a total
+- h05 and h08: no human-support pointer

@@ -26,6 +26,13 @@ def test_items_cover_benchmark_and_heldout(items):
     assert all(len(i["retrieved"]) == 3 for i in items.values())
 
 
+def test_fact_alternatives(items):
+    # SW026 expects "M-Pesa Lipa Namba|Lipa Namba ya M-Pesa": either wording counts.
+    assert row(items["SW026"], "Malipo yanafanyika kupitia Lipa Namba ya M-Pesa ya kampuni.")["fact_coverage"] == 1.0
+    assert row(items["SW026"], "Pay to the M-Pesa Lipa Namba.")["fact_coverage"] == 1.0
+    assert row(items["SW026"], "Malipo yanafanyika kwa benki.")["fact_coverage"] == 0.0
+
+
 def test_dash_variants_match_expected_facts(items):
     assert row(items["SW008"], "Muda wa makadirio ni siku 3–5.")["fact_coverage"] == 1.0
 

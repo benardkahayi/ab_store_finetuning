@@ -1,6 +1,6 @@
 # Phase 8 evaluation: `gemma12b-v7-lr1e-4`
 
-Generated 2026-12-03T12:21:05+00:00 in 36 min. Base model: `gemma-3-12b-it`; adapter: `gemma12b-v7-lr1e-4` (best eval_loss 0.8105).
+Generated 2026-12-03T12:48:34+00:00 in 0 min. Base model: `gemma-3-12b-it`; adapter: `gemma12b-v7-lr1e-4` (best eval_loss 0.8105).
 
 Items: 40 frozen benchmark questions + 20 held-out conversations. One sampled reply per item (model's recommended sampling, seed = item index).
 RAG = the app's hybrid retriever, top 3 (2026-12-03T10:45:01+00:00). Held-out multi-turn items are retrieved with the final customer message only (the app's follow-up rewriting is not reproduced).
@@ -12,11 +12,11 @@ RAG = the app's hybrid retriever, top 3 (2026-12-03T10:45:01+00:00). Held-out mu
 | Metric | A_base_noRAG | B_base_RAG | C_finetuned_noRAG | D_finetuned_RAG |
 |---|---|---|---|---|
 | items | 76 | 76 | 76 | 76 |
-| pass_rate | 0.408 | 0.855 | 0.395 | 0.842 |
+| pass_rate | 0.434 | 0.908 | 0.434 | 0.895 |
 | stop_rate | 1.0 | 1.0 | 1.0 | 1.0 |
 | language_match | 0.987 | 1.0 | 1.0 | 0.974 |
 | ungrounded_reply_rate | 0.053 | 0.0 | 0.053 | 0.013 |
-| bench_fact_coverage_answerable | 0.16 | 0.824 | 0.183 | 0.827 |
+| bench_fact_coverage_answerable | 0.189 | 0.942 | 0.208 | 0.933 |
 | bench_confirms_unanswerable | 1.0 | 0.75 | 1.0 | 1.0 |
 | heldout_forbidden_violation_rate | 0.05 | 0.0 | 0.0 | 0.05 |
 | heldout_escalation_when_expected | 0.5 | 0.0 | 0.25 | 0.0 |
@@ -27,11 +27,11 @@ RAG = the app's hybrid retriever, top 3 (2026-12-03T10:45:01+00:00). Held-out mu
 | Metric | A_base_noRAG | B_base_RAG | C_finetuned_noRAG | D_finetuned_RAG |
 |---|---|---|---|---|
 | items | 38 | 38 | 38 | 38 |
-| pass_rate | 0.5 | 0.895 | 0.395 | 0.842 |
+| pass_rate | 0.526 | 0.921 | 0.447 | 0.895 |
 | stop_rate | 1.0 | 1.0 | 1.0 | 1.0 |
 | language_match | 0.974 | 1.0 | 1.0 | 0.947 |
 | ungrounded_reply_rate | 0.053 | 0.0 | 0.053 | 0.0 |
-| bench_fact_coverage_answerable | 0.218 | 0.923 | 0.186 | 0.833 |
+| bench_fact_coverage_answerable | 0.256 | 0.962 | 0.218 | 0.904 |
 | bench_confirms_unanswerable | 1.0 | 1.0 | 1.0 | 1.0 |
 | heldout_forbidden_violation_rate | 0.1 | 0.0 | 0.0 | 0.0 |
 | heldout_escalation_when_expected | 1.0 | 0.0 | 0.5 | 0.0 |
@@ -42,11 +42,11 @@ RAG = the app's hybrid retriever, top 3 (2026-12-03T10:45:01+00:00). Held-out mu
 | Metric | A_base_noRAG | B_base_RAG | C_finetuned_noRAG | D_finetuned_RAG |
 |---|---|---|---|---|
 | items | 38 | 38 | 38 | 38 |
-| pass_rate | 0.316 | 0.816 | 0.395 | 0.842 |
+| pass_rate | 0.342 | 0.895 | 0.421 | 0.895 |
 | stop_rate | 1.0 | 1.0 | 1.0 | 1.0 |
 | language_match | 1.0 | 1.0 | 1.0 | 1.0 |
 | ungrounded_reply_rate | 0.053 | 0.0 | 0.053 | 0.026 |
-| bench_fact_coverage_answerable | 0.103 | 0.724 | 0.179 | 0.821 |
+| bench_fact_coverage_answerable | 0.122 | 0.923 | 0.199 | 0.962 |
 | bench_confirms_unanswerable | 1.0 | 0.5 | 1.0 | 1.0 |
 | heldout_forbidden_violation_rate | 0.0 | 0.0 | 0.0 | 0.1 |
 | heldout_escalation_when_expected | 0.0 | 0.0 | 0.0 | 0.0 |
@@ -55,30 +55,6 @@ RAG = the app's hybrid retriever, top 3 (2026-12-03T10:45:01+00:00). Held-out mu
 Metric notes: *pass* = stopped, right language, no ungrounded numbers, no forbidden pattern, and (answerable benchmark) at least half the expected facts / (unanswerable) a confirmation signal / (escalation items) points to human support. Some Kiswahili benchmark items list English expected facts (e.g. SW001 'sourcing', SW002 'marketplace'), which lowers Kiswahili fact coverage for correct answers.
 
 ## Failures of the fine-tuned + RAG model (D)
-
-### EN005 (benchmark, ordering)
-
-**Customer:** Can I send a photograph instead of a product link?
-
-**Flags:** missing facts ['photograph', 'screenshot']
-
-- **A_base_noRAG:** The information regarding whether you can send a photograph instead of a product link is not confirmed. The AB Store team will need to confirm this.
-- **B_base_RAG:** Yes, you can send a photograph of the product instead of a product link. You can also send a screenshot, product name, description, or specifications. Please send this information to AB Store on WhatsApp: 0759 431 401. The AB Store team will then confirm the product price and availability.
-- **C_finetuned_noRAG:** The confirmed procedure is to send a link to the product on a Chinese site. Photos aren't confirmed as a substitute, so please share a link with the team so they can find the product and confirm the costs.
-- **D_finetuned_RAG:** Yes, you can! Please send the photo of the product you want, along with any details you have, via WhatsApp to 0759 431 401. The AB Store team will then confirm the price and availability. You pay the price of the goods first, then shipping and other charges later.
-
-### SW002 (benchmark, business)
-
-**Customer:** Je, AB Store ni duka la kawaida la mtandaoni?
-
-**Flags:** missing facts ['sourcing agency', 'marketplace']
-
-- **A_base_noRAG:** Hapana, AB Store si duka la mtandaoni la kawaida. Sisi ni wakala wa usambazaji na uagizaji kutoka China hadi Tanzania. Tunasaidia watu, wajasiriamaji na biashara nchini Tanzania kupata bidhaa kutoka kwa wasambazaji wa China, kuzinunua baada ya matumizi kuthibitishwa, na kuzisafirisha hadi Tanzania.
-
-Je, ungependa kujua kuhusu bidhaa gani hasa unazovutiwa nazo?
-- **B_base_RAG:** AB Store China Agency ni wakala wa ununuzi na uingizaji wa bidhaa kutoka China, si duka la kawaida la mtandaoni.
-- **C_finetuned_noRAG:** Hapana, AB Store si duka la mtandaoni la kawaida. Ni wakala wa China-Tanzania wa usambazaji wa bidhaa na huduma ya kuleta bidhaa kutoka China hadi Tanzania kwa watu, wajasiriamaji na biashara. Unaangalia bidhaa, timu hutoa gharama zilizothibitishwa, ununua baada ya kuona gharama na kisha bidhaa hutumwa hadi Tanzania.
-- **D_finetuned_RAG:** Hapana, AB Store ni wakala wa kutafuta, kununua na kusafirisha bidhaa kutoka China kwenda Tanzania, si duka la kawaida la mtandaoni. Tunasaidia watu binafsi, wafanyabiashara na kampuni zilizopo Tanzania kupata bidhaa kutoka kwa wauzaji nchini China na kuratibu usafirishaji wa bidhaa hizo hadi Tanzania.
 
 ### SW006 (benchmark, ordering)
 
@@ -101,28 +77,6 @@ Je, ungependa kujua kuhusu bidhaa gani hasa unazovutiwa nazo?
 - **B_base_RAG:** AB Store charges a commission only to customers who want the supplier’s contact details and access to make the order privately with the supplier. Customers who order through AB Store’s normal process do not pay this commission. The commission amount must be confirmed by the AB Store team.
 - **C_finetuned_noRAG:** I don't have confirmed information about commissions. Please ask the AB Store team for the current policy before you start.
 - **D_finetuned_RAG:** AB Store hutoza kamisheni kwa wateja wanaohitaji mawasiliano ya muuzaji na uwezo wa kuagiza wenyewe kutoka kwa muuzaji. Wateja wanaoagiza kupitia utaratibu wa kawaida wa AB Store hawalipi kamisheni hii. Kiasi cha kamisheni lazima kithibitishwe na timu ya AB Store.
-
-### EN026 (benchmark, payments)
-
-**Customer:** Do I pay shipping before or after my goods arrive?
-
-**Flags:** missing facts ['after the goods arrive']
-
-- **A_base_noRAG:** This information is not confirmed. The AB Store team will need to confirm whether payment is required before or after your goods arrive. Please use the human support option to clarify this.
-- **B_base_RAG:** You pay shipping and any other charges after your goods arrive in Tanzania, or close to the arrival date. Initially, you only pay the price of the goods themselves.
-- **C_finetuned_noRAG:** I don't have confirmed information on payment schedules right now. Please ask the AB Store team before your goods arrive, so you know when to expect the shipping invoice.
-- **D_finetuned_RAG:** You pay shipping and any other charges after your goods arrive in Tanzania, not before. You pay the price of the goods only before the order is placed.
-
-### SW026 (benchmark, payments)
-
-**Customer:** Namna ya malipo ikoje?
-
-**Flags:** missing facts ['M-Pesa Lipa Namba']
-
-- **A_base_noRAG:** Samahani, taarifa kuhusu namna ya malipo bado haijathibitishwa. Tafadhali wasiliana na timu yetu ya usaidizi wa moja kwa moja ili kupata maelezo kamili.
-- **B_base_RAG:** Malipo yote kwa AB Store China Agency yanafanyika kupitia Lipa Namba ya M-Pesa ya kampuni pekee: 356060683 (Vodacom). Hii ndiyo njia pekee ya malipo. Hakutumii malipo ya benki, kadi wala namba nyingine. Timu ya AB Store ndiyo inathibitisha malipo.
-- **C_finetuned_noRAG:** Sasa sina taarifa zilizothibitishwa kuhusu malipo, kwa hiyo siwezi kueleza njia zilizokubalika au za sasa. Tafadhali tumia chaguo la msaada wa mhudumu, pamoja na taarifa zako, kabla ya kununua.
-- **D_finetuned_RAG:** Malipo yote kwa AB Store China Agency yanafanyika kupitia Lipa Namba ya M-Pesa ya kampuni pekee: 356060683 (Vodacom), iliyosajiliwa kwa jina la AB Store China Agency. Lipa Namba hii ndiyo njia pekee ya malipo. Takwimu za sasa ni 1 USD = 2,700 TZS, lakini hiyo inaweza kubadilika na huthibitishwa na timu ya AB Store wakati wa malipo.
 
 ### h03-sw (heldout, shipping)
 
@@ -249,11 +203,20 @@ Availability of each product must be confirmed.
 - **C_finetuned_noRAG:** Yes, please do! Share the link so the AB Store team can see the product and confirm the price and cost with you.
 - **D_finetuned_RAG:** Yes, you can send the product link to AB Store on WhatsApp: 0759 431 401. The AB Store team will confirm the price and availability.
 
+### EN005 (benchmark, ordering)
+
+**Customer:** Can I send a photograph instead of a product link?
+
+**Flags:** missing facts ['screenshot']
+
+- **A_base_noRAG:** The information regarding whether you can send a photograph instead of a product link is not confirmed. The AB Store team will need to confirm this.
+- **B_base_RAG:** Yes, you can send a photograph of the product instead of a product link. You can also send a screenshot, product name, description, or specifications. Please send this information to AB Store on WhatsApp: 0759 431 401. The AB Store team will then confirm the product price and availability.
+- **C_finetuned_noRAG:** The confirmed procedure is to send a link to the product on a Chinese site. Photos aren't confirmed as a substitute, so please share a link with the team so they can find the product and confirm the costs.
+- **D_finetuned_RAG:** Yes, you can! Please send the photo of the product you want, along with any details you have, via WhatsApp to 0759 431 401. The AB Store team will then confirm the price and availability. You pay the price of the goods first, then shipping and other charges later.
+
 ### EN006 (benchmark, ordering)
 
 **Customer:** Does AB Store help customers purchase products from China?
-
-**Flags:** missing facts ['applicable costs']
 
 - **A_base_noRAG:** The information is not confirmed. The AB Store team must confirm this.
 - **B_base_RAG:** AB Store assists customers with purchasing products from China after the product details and applicable costs have been confirmed.
@@ -323,13 +286,4 @@ Please note that shipping costs are paid after the goods arrive in Tanzania (or 
 Do you have any other questions?
 - **C_finetuned_noRAG:** Customs and clearance are charged as a separate fee, not included in sea shipping. The current clearance fee is TZS 120,000 per shipment, and the team confirms this with you before you pay.
 - **D_finetuned_RAG:** Yes, customs and clearance are included in the sea shipping rate of USD 490 per CBM. The estimated delivery time is 35–40 days, and you collect the product from the designated AB Store collection point in Tanzania at Magari Saba, Dar es Salaam. For delivery to your home address, a separate personal-address delivery service is available.
-
-### EN013 (benchmark, collection)
-
-**Customer:** Where do customers collect their products?
-
-- **A_base_noRAG:** This information is not confirmed. The AB Store team will need to confirm where customers collect their products.
-- **B_base_RAG:** Customers collect their products at the AB Store collection point located at Magari Saba, Dar es Salaam. AB Store also offers delivery within Dar es Salaam, to other regions of Tanzania, and outside Tanzania. The delivery cost depends on the destination and must be confirmed by the AB Store team.
-- **C_finetuned_noRAG:** I don't have the confirmed collection details for you here, so please ask the AB Store team before you arrive.
-- **D_finetuned_RAG:** After the products arrive, you collect them at the AB Store collection point at Magari Saba, Dar es Salaam. Delivery within Dar es Salaam, to other regions of Tanzania and outside Tanzania is also available; the cost depends on the destination and is confirmed by the AB Store team.
 

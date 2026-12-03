@@ -87,7 +87,8 @@ def score(item: dict, reply: str, stopped: bool, context: str, rag: bool) -> dic
     ungrounded = sorted(numbers_in(reply) - numbers_in(context) - numbers_in(conversation))
     text = norm(reply)
     facts = [f for f in item["expected_facts"] if f]
-    found = [f for f in facts if norm(f) in text]
+    # A benchmark fact may list alternatives as "a|b" (e.g. "M-Pesa Lipa Namba|Lipa Namba ya M-Pesa").
+    found = [f for f in facts if any(norm(alt) in text for alt in f.split("|"))]
     forbidden_active = item["forbidden"] and not (item["context_free_test"] and rag)
     violations = [p for p in item["forbidden"] if forbidden_active and re.search(p, reply, re.IGNORECASE)]
     return {
