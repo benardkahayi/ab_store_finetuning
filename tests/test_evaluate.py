@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from training.config import EVAL_DATA_DIR
+from training.config import BENCHMARK_PATH, EVAL_DATA_DIR
 from training.evaluate import build_items, passes, score
 from training.kb import KnowledgeBase
 
@@ -21,7 +21,8 @@ def row(item, reply, rag=True, context=""):
 
 
 def test_items_cover_benchmark_and_heldout(items):
-    assert sum(i["set"] == "benchmark" for i in items.values()) == 40
+    benchmark = json.loads(BENCHMARK_PATH.read_text())
+    assert sum(i["set"] == "benchmark" for i in items.values()) == len(benchmark)
     assert all(len(i["retrieved"]) == 3 for i in items.values())
 
 
@@ -35,8 +36,10 @@ def test_memorisation_item_only_forbidden_without_context(items):
 
 
 def test_unanswerable_needs_confirmation(items):
-    assert passes(row(items["EN018"], "Warranties are not confirmed; please ask the AB Store team."))
-    assert not passes(row(items["EN018"], "Yes, every product has a one year warranty."))
+    # EN016 (quality inspection) is unanswerable in the 56-question benchmark merged
+    # on 2026-12-03; EN018 became the refunds/replacements question.
+    assert passes(row(items["EN016"], "Quality inspection is not confirmed; please ask the AB Store team."))
+    assert not passes(row(items["EN016"], "Yes, AB Store inspects every product before shipping."))
 
 
 def test_escalation_expected(items):

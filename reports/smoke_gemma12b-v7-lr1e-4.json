@@ -1,0 +1,160 @@
+{
+  "run": "gemma12b-v7-lr1e-4",
+  "model": "/home/ethlab/ab-store-finetuning/models/gemma-3-12b-it",
+  "logs": {
+    "train_losses": [
+      2.0014703273773193,
+      1.8758561611175537,
+      2.2217462062835693,
+      2.2249791622161865,
+      1.88551664352417,
+      1.4166836738586426,
+      1.3502241373062134,
+      1.2580925226211548,
+      0.9072748422622681,
+      1.1608966588974,
+      1.2336959838867188,
+      1.3002771139144897,
+      0.7746923565864563,
+      0.8982754945755005,
+      1.1924604177474976,
+      0.6494576930999756,
+      0.7934815883636475,
+      0.819959819316864,
+      0.8330217003822327,
+      0.4915093183517456,
+      0.6567438244819641,
+      0.6200804710388184,
+      0.6316635608673096,
+      0.8918339610099792,
+      0.591202974319458,
+      0.5813595056533813,
+      0.7809461951255798,
+      0.6413615345954895,
+      0.6329453587532043,
+      0.6801922917366028,
+      0.5132908225059509,
+      0.49966293573379517,
+      0.5706622004508972,
+      0.5419363975524902,
+      0.48626410961151123,
+      0.506203293800354,
+      0.6818583607673645,
+      0.4281373620033264,
+      0.3698861300945282,
+      0.5115215182304382,
+      0.6211069226264954,
+      0.357293039560318,
+      0.43220004439353943,
+      0.4749603271484375,
+      0.42812034487724304
+    ],
+    "eval_losses": [
+      0.9206809997558594,
+      0.8252164721488953,
+      0.810509204864502,
+      0.810509204864502
+    ],
+    "ok": true
+  },
+  "adapter": {
+    "files": {
+      "chat_template.jinja": 0.0,
+      "training_args.bin": 0.01,
+      "adapter_model.safetensors": 261.97,
+      "tokenizer_config.json": 0.0,
+      "adapter_config.json": 0.0,
+      "tokenizer.json": 33.38,
+      "README.md": 0.01
+    },
+    "total_mb": 295.37,
+    "ok": true
+  },
+  "reload": {
+    "probes": [
+      {
+        "max_abs_diff": 0.0,
+        "top1_match": true
+      },
+      {
+        "max_abs_diff": 0.0,
+        "top1_match": true
+      }
+    ],
+    "ok": true
+  },
+  "eos": {
+    "base": {
+      "mean": 0.8208,
+      "min": 0.0401,
+      "n": 22
+    },
+    "adapter": {
+      "mean": 0.9402,
+      "min": 0.7876,
+      "n": 22
+    },
+    "ok": true
+  },
+  "quality": {
+    "sampling": {
+      "do_sample": true,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 64
+    },
+    "generations": [
+      {
+        "language": "en",
+        "seed": 0,
+        "reply": "For air shipping of normal packages, the rate is USD 13 per kilogram, based on actual weight. The estimated delivery time is 3–5 days. The team confirms the final charge for your 4 kg shipment, and special items may require a separate quotation.",
+        "new_tokens": 56,
+        "stopped": true,
+        "detected_language": "en"
+      },
+      {
+        "language": "en",
+        "seed": 1,
+        "reply": "Air shipping for normal packages is USD 13 per kilogram, based on the actual weight of the package. Please send the details (size, weight, and so on) of the 4 kg of clothes you'd like to send, and the AB Store team will confirm the final amount with you.",
+        "new_tokens": 63,
+        "stopped": true,
+        "detected_language": "en"
+      },
+      {
+        "language": "en",
+        "seed": 2,
+        "reply": "For air shipping of normal packages, the rate is USD 13 per kilogram, based on the actual weight. So you'll pay USD 52 for the 4 kg of clothes. Please confirm with the team if this is suitable before the purchase.",
+        "new_tokens": 54,
+        "stopped": true,
+        "detected_language": "en"
+      },
+      {
+        "language": "sw",
+        "seed": 0,
+        "reply": "Mteja ana siku saba tangu mzigo wake ufike kwenye kituo cha kuchukulia mizigo cha AB Store ili kuuchukua. Baada ya siku saba, AB Store hutoza USD 2 kwa kila bidhaa kwa kila wiki ambayo mzigo haujachukuliwa. Kama unahitaji, AB Store pia inatoa huduma ya delivery, na gharama hutegemea mahali mzigo unapopelekwa na huzihitimisha timu ya AB Store.",
+        "new_tokens": 107,
+        "stopped": true,
+        "detected_language": "sw"
+      },
+      {
+        "language": "sw",
+        "seed": 1,
+        "reply": "Mteja ana siku saba tangu mzigo wake ufike kwenye kituo cha kuchukulia mizigo cha AB Store ili kuuchukua, baada ya hapo AB Store hutoza USD 2 kwa kila bidhaa kwa kila wiki ambayo mzigo haujachukuliwa. Kituo cha kuchukulia mizigo kiko Magari Saba, Dar es Salaam. Unaweza pia kuomba delivery, kwa hiyo tafadhali iulize kabla mzigo unatakita.",
+        "new_tokens": 104,
+        "stopped": true,
+        "detected_language": "sw"
+      },
+      {
+        "language": "sw",
+        "seed": 2,
+        "reply": "Mteja ana siku saba tangu mzigo wake ufike kwenye kituo cha kuchukulia mizigo cha AB Store ili kuuchukua. Baada ya siku saba, AB Store hutoza USD 2 kwa kila bidhaa kwa kila wiki ambayo mzigo haujachukuliwa. Hii ni taarifa iliyothibitishwa, kwa hiyo siasa za kuchukua mzigo hazieleki.",
+        "new_tokens": 92,
+        "stopped": true,
+        "detected_language": "sw"
+      }
+    ],
+    "stop_rate": 1.0,
+    "language_match_rate": 1.0
+  },
+  "passed": true
+}

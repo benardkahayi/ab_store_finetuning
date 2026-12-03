@@ -1,0 +1,72 @@
+{
+  "built_utc": "2026-12-03T10:41:44+00:00",
+  "raw": "dataset/raw/ab_store_conversations_v7.jsonl",
+  "seed": 42,
+  "validation_share": 0.15,
+  "knowledge_base_dir": "/home/ethlab/ab-store-ai/knowledge_base",
+  "knowledge_base_fingerprint": "848583fa9c87d370",
+  "warnings": 5,
+  "train": {
+    "examples": 119,
+    "pairs": 61,
+    "language": {
+      "en": 60,
+      "sw": 59
+    },
+    "category": {
+      "business": 6,
+      "clarification": 4,
+      "collection": 13,
+      "conversation": 6,
+      "escalation": 20,
+      "ordering": 11,
+      "pricing": 18,
+      "shipping": 27,
+      "sourcing": 6,
+      "unknown_information": 8
+    },
+    "multi_turn": 17
+  },
+  "validation": {
+    "examples": 21,
+    "pairs": 11,
+    "language": {
+      "en": 10,
+      "sw": 11
+    },
+    "category": {
+      "business": 2,
+      "collection": 2,
+      "escalation": 4,
+      "ordering": 2,
+      "pricing": 4,
+      "shipping": 3,
+      "sourcing": 2,
+      "unknown_information": 2
+    },
+    "multi_turn": 1
+  },
+  "validation_ids": [
+    "c01-en",
+    "c01-sw",
+    "c03-en",
+    "c03-sw",
+    "d03-en",
+    "d03-sw",
+    "d06-en",
+    "d06-sw",
+    "e09-en",
+    "e09-sw",
+    "f02-en",
+    "f02-sw",
+    "f07-en",
+    "f07-sw",
+    "l01",
+    "n04-en",
+    "n04-sw",
+    "n05-en",
+    "n05-sw",
+    "n08-en",
+    "n08-sw"
+  ]
+}

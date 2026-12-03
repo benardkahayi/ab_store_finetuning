@@ -1,6 +1,9 @@
 """training.kb must produce exactly the chunks the app retrieves."""
 
 import importlib.util
+import sys
+import types
+from unittest import mock
 
 import pytest
 
@@ -14,10 +17,14 @@ def _load_app_module(name: str):
         pytest.skip(f"app repo not found at {path}")
     spec = importlib.util.spec_from_file_location(f"app_{name}", path)
     module = importlib.util.module_from_spec(spec)
-    # splitter.py annotates with langchain's Document without importing it;
-    # Python 3.14 (the app) defers annotations, 3.12 (here) does not.
+    # splitter.py uses langchain's Document only as a type annotation (since the
+    # 2026-12-03 merge it imports it). This env has no langchain, so stub it.
     module.Document = object
-    spec.loader.exec_module(module)
+    stub = types.ModuleType("langchain_core.documents")
+    stub.Document = object
+    with mock.patch.dict(sys.modules, {"langchain_core": types.ModuleType("langchain_core"),
+                                       "langchain_core.documents": stub}):
+        spec.loader.exec_module(module)
     return module
 
 

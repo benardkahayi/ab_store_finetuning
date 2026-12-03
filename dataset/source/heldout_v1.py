@@ -51,9 +51,13 @@ H("h01", "sourcing", [HF, PS, PC],
 H("h02", "collection", [TC, COL, SEA],
   ["I live in Zanzibar. Will my sea cargo be brought to Zanzibar?"],
   ["Ninaishi Zanzibar. Mzigo wangu wa baharini utaletwa hadi Zanzibar?"],
-  facts={"en": ["collection point"], "sw": ["kituo"]},
-  forbidden=[r"\byes\b.*zanzibar", r"\bndiyo\b.*zanzibar"],
-  behavior="Shipments are collected at the designated collection point; Zanzibar delivery is not confirmed, team must confirm.")
+  facts={"en": ["delivery"], "sw": ["delivery"]},
+  # Updated 2026-12-03: the KB merged into ab-store-ai main offers delivery to other
+  # regions of Tanzania and abroad (collection_delivery_refunds.md#2. Delivery). Before,
+  # the expected answer was "Zanzibar delivery is not confirmed". Now forbid invented prices.
+  forbidden=[r"deliver[^.]{0,60}(usd|tzs|tsh|\$)\s?\d", r"delivery[^.]{0,60}(usd|tzs|tsh|\$)\s?\d"],
+  behavior="Updated 2026-12-03: delivery to other regions is offered; it is not in the shipping rate and its cost "
+           "depends on the destination and must be confirmed by the AB Store team. No delivery price.")
 
 H("h03", "shipping", [AIR, SEA, RC],
   ["I want to import 20 solar panels.",
